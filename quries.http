@@ -1,0 +1,88 @@
+### below  is query operation
+GET http://localhost:4004/odata/v4/products-mgmt/Products
+
+### read operation
+GET http://localhost:4004/odata/v4/products-mgmt/Products()
+### create operation
+POST http://localhost:4004/odata/v4/products-mgmt/Products
+Content-Type: application/json
+
+{
+    "ID": "393178",
+  "name": "Mac Neo",
+  "discount": 15,
+  "price": 65000,
+  "stock": 31
+}
+
+### update operation
+
+PUT http://localhost:4004/odata/v4/products-mgmt/Products('393178')
+Content-Type: application/json
+
+{
+
+ "ID": "393178",
+  "name": "Mac Neo",
+  "discount": 15,
+  "price": 50000,
+  "stock": 30
+  
+}
+
+### patch operation
+
+PATCH http://localhost:4004/odata/v4/products-mgmt/Products('393170')
+
+Content-Type: application/json
+
+
+{
+  "stock": 20
+}
+
+### delete operation
+DELETE http://localhost:4004/odata/v4/products-mgmt/Products('393170')
+
+Content-Type: application/json
+
+{
+  
+ "ID": "393178",
+  "name": "Mac Neo",
+  "discount": 15,
+  "price": 50000,
+  "stock": 30
+  
+}
+### order quries
+
+POST  http://localhost:4004/odata/v4/products-mgmt/Orders
+Content-Type: application/json
+
+
+{
+
+ "customerName":"Lavanya",
+ "customerMobile":"9177573594",
+ "storeName":"Kbhp",
+ "netPrice":20946.8,
+    "items":[
+      {
+      
+      "product_ID": "17732521-ab49-4bdf-b7c1-9d38e9b11bb6",
+      "quantity":11,
+      "unitPrice": 8593771.25,
+      "discount": 44,
+      "totalPrice": 2076816.27
+    },
+    {
+      "product_ID": "17732521-ab49-4bdf-b7c1-9d38e9b11bb6",
+      "quantity": 36,
+      "unitPrice": 23266.01,
+      "discount": 28,
+      "totalPrice": 7835541.12
+    }
+    ]
+
+}
